@@ -18,13 +18,13 @@ module slot_bracket(
     slot_length = 8,
     slot_width = global_default_hole_diameter,
     nut_width=global_default_nut_width,
-    nut_clearance=0.2,
+    nut_clearance=global_default_nut_clearance,
     overall_width = 10,
     slot_wall_offset = 3.5,
     plate_thickness = 2.5,
     overall_height = 8,
     nut_ceiling_thickness = 2,
-    chamfer_depth = 0.75,
+    chamfer_depth = global_default_chamfer_depth,
     echo_parameters = true
 ){
     if (echo_parameters) {

@@ -6,3 +6,4 @@
 
 include <../truss-connection-pocket.scad>
 include <../truss-clover-cam.scad>
+include <../truss-panel-convex-edge.scad>

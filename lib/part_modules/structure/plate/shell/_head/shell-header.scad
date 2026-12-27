@@ -1,6 +1,6 @@
-include <../bin.scad>
-include <../cee.scad>
-include <../vee.scad>
-include <../corner.scad>
-include <../sofa.scad>
-include <../tube.scad>
+include <../shell-bin.scad>
+include <../shell-cee.scad>
+include <../shell-vee.scad>
+include <../shell-corner.scad>
+include <../shell-sofa.scad>
+include <../shell-tube.scad>

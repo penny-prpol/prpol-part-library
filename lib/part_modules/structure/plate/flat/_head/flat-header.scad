@@ -1,4 +1,9 @@
 include <../arbitrary-flat.scad>
 include <../flat.scad>
 include <../flat-angle.scad>
+include <../flat-diagonal-brace.scad>
 include <../flat-frame.scad>
+include <../flat-polygon-frame.scad>
+include <../right-triangle.scad>
+include <../arbitrary-triangle.scad>
+include <../regular-polygon.scad>

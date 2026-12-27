@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // global_trough_extrude — linear extrusion of the marble track trough cross-section.
 //
-// Same 2D profile as the marble track library (specialty/marble_track):
+// Same 2D profile as the archived marble track parts:
 // a U-shaped trough whose inner floor is a circular arc of `inner_diameter`,
 // with a wall of `wall_thickness` all the way around, ending in rounded lips
 // at the top edges. The outer diameter is derived:

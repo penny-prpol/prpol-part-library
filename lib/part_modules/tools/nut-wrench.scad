@@ -5,16 +5,16 @@
 // thruhole for the bolt, with a flat handle extending from the base.
 
 module nut_wrench(
-    nut_width = global_default_nut_width + 0.2,          // M3 nut flat-to-flat width
-    nut_clearance = 0.3,      // Clearance for easy fit
-    socket_depth = 3,         // Depth of hex pocket
-    socket_wall = 1.5,        // Wall thickness around socket
-    socket_height = 20,       // Total height of the cylinder
-    thruhole_diameter = 3.4,  // Bolt pass-through hole
-    handle_length = 60,       // Length of handle
-    handle_width = 12,        // Width of handle
-    handle_thickness = 5,     // Thickness of flat handle
-    chamfer_depth = 0.6,
+    nut_width = global_default_nut_width,
+    nut_clearance = 0.3,
+    socket_depth = 3,
+    socket_wall = 1.5,
+    socket_height = 20,
+    thruhole_diameter = 3.4,
+    handle_length = 60,
+    handle_width = 12,
+    handle_thickness = 5,
+    chamfer_depth = global_default_chamfer_depth,
     echo_parameters = true
 ){
     if (echo_parameters) {
@@ -22,7 +22,9 @@ module nut_wrench(
     }
     $fn = 30;
 
-    nut_circumscribed = (nut_width + nut_clearance) / cos(30);
+    // Hex socket: circumscribed diameter from nut width, clearance added
+    // here at the cut.
+    nut_circumscribed = nut_width / cos(30) + nut_clearance;
     socket_outer_d = nut_circumscribed + socket_wall * 2;
 
     difference(){

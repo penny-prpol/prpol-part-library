@@ -7,7 +7,7 @@
   module definition is automatically global in scope, no matter which .scad
   file it's in.
 - The only shared global values are defined in
-  `lib/global_basal_modules/internal/global-variables.scad`, and they must be
+  `global-variables.scad` at the top level of the library, and they must be
   relevant to the part system as a whole rather than any one specific part.
 
 ## Naming
@@ -71,6 +71,7 @@ prpol-part-library/
         ├── _head/...
         ├── structure/
         │   ├── _head/structure-header.scad
+        │   ├── structure_basal_modules/  ← shared structure-local helpers
         │   ├── plate/
         │   │   ├── shell/    ← shell-shaped plates (bin, cee, vee, corner,
         │   │   │                sofa, tube)
@@ -93,7 +94,8 @@ prpol-part-library/
   blocks useful across many categories (`global_chamfer_cube`, `global_trough_extrude`).
 - **Local basal modules** live in a `<category>/<category>_basal_modules/` folder
   and are building blocks specific to that category (e.g.
-  `truss/truss_basal_modules/truss-connection-pocket.scad` and
+  `structure/structure_basal_modules/structure-hole-pattern.scad`,
+  `truss/truss_basal_modules/truss-connection-pocket.scad`, and
   `truss-clover-cam.scad`). 
 - **Module names carry their locality**: global basal modules are prefixed with
   `global_` (`global_chamfer_cube`), local basal modules with their category

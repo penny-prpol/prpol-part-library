@@ -26,7 +26,7 @@ module global_octahedron(circumscribed_radius = 1){
     polyhedron(points = pts, faces = faces);
 }
 
-module global_chamfer_cube(dimensions = [10,10,10], chamfer_depth = 1){
+module global_chamfer_cube(dimensions = [10,10,10], chamfer_depth = global_default_chamfer_depth){
     translate([chamfer_depth,chamfer_depth,chamfer_depth])
     minkowski(){
         cube([dimensions[0]-2*chamfer_depth,dimensions[1]-2*chamfer_depth,dimensions[2]-2*chamfer_depth]);
@@ -90,7 +90,7 @@ module global_bicone(base_radius = 1){
 // Chamfered cylinder: 45-degree chamfers on both circular rims, produced by a
 // minkowski sum with global_bicone() — the same pattern global_chamfer_cube()
 // uses with global_octahedron().
-module global_chamfer_cylinder(d = 10, h = 10, chamfer_depth = 1){
+module global_chamfer_cylinder(d = 10, h = 10, chamfer_depth = global_default_chamfer_depth){
     translate([0, 0, chamfer_depth])
     minkowski(){
         cylinder(d = d - 2*chamfer_depth, h = h - 2*chamfer_depth);
